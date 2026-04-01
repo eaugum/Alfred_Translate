@@ -1,10 +1,28 @@
 import json
 import os
+import re
 import socket
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+
+
+def normalize_api_key(value: str) -> str:
+    """Strip and use a single line; HTTP headers cannot contain newlines."""
+    if not value:
+        return ""
+    first = value.strip().splitlines()[0].strip()
+    return "".join(first.split())
+
+
+_REDACT_SECRET = re.compile(
+    r"\b(sk-ant-api[0-9]+-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,})\b"
+)
+
+
+def redact_secrets(message: str) -> str:
+    return _REDACT_SECRET.sub("[redacted]", message or "")
 
 
 def get_arg(index: int, default: str = "") -> str:
@@ -83,7 +101,7 @@ def choose_target_language(input_text: str, language_a: str, language_b: str) ->
 
 
 def translate_with_openai(input_text: str, target_language: str) -> tuple[str, str]:
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    api_key = normalize_api_key(os.getenv("OPENAI_API_KEY", ""))
     if not api_key:
         raise ValueError("Missing OPENAI_API_KEY environment variable")
 
@@ -112,7 +130,9 @@ def translate_with_openai(input_text: str, target_language: str) -> tuple[str, s
 
 
 def translate_with_claude(input_text: str, target_language: str) -> tuple[str, str]:
-    api_key = os.getenv("CLAUDE_API_KEY", "").strip() or os.getenv("ANTHROPIC_API_KEY", "").strip()
+    api_key = normalize_api_key(
+        os.getenv("CLAUDE_API_KEY", "") or os.getenv("ANTHROPIC_API_KEY", "")
+    )
     if not api_key:
         raise ValueError("Missing CLAUDE_API_KEY (or ANTHROPIC_API_KEY) environment variable")
 
@@ -228,8 +248,10 @@ active_language = choose_target_language(input_text, target_language, base_langu
 
 provider_enabled = {
     "google": True,
-    "openai": bool(os.getenv("OPENAI_API_KEY", "").strip()),
-    "claude": bool(os.getenv("CLAUDE_API_KEY", "").strip() or os.getenv("ANTHROPIC_API_KEY", "").strip()),
+    "openai": bool(normalize_api_key(os.getenv("OPENAI_API_KEY", ""))),
+    "claude": bool(
+        normalize_api_key(os.getenv("CLAUDE_API_KEY", "") or os.getenv("ANTHROPIC_API_KEY", ""))
+    ),
 }
 
 if provider != "all" and not provider_enabled.get(provider, False):
@@ -247,14 +269,14 @@ elif provider in {"google", "openai", "claude", "all"}:
         except socket.timeout:
             add_item(items, "Google translation failed", "Request timed out", "./281DAF59-4B8C-4B95-A09F-A9180C5A6F9F.png")
         except Exception as exc:
-            add_item(items, "Google translation failed", str(exc), "./281DAF59-4B8C-4B95-A09F-A9180C5A6F9F.png")
+            add_item(items, "Google translation failed", redact_secrets(str(exc)), "./281DAF59-4B8C-4B95-A09F-A9180C5A6F9F.png")
 
     def add_openai_result() -> None:
         try:
             translated_text, used_model = translate_with_openai(input_text, active_language)
             add_item(items, translated_text, f"OpenAI ({used_model})", "./276B99B8-9DF7-4D36-BFAD-273DAB4C007F.png")
         except Exception as exc:
-            add_item(items, "OpenAI translation failed", str(exc), "./276B99B8-9DF7-4D36-BFAD-273DAB4C007F.png")
+            add_item(items, "OpenAI translation failed", redact_secrets(str(exc)), "./276B99B8-9DF7-4D36-BFAD-273DAB4C007F.png")
 
     def add_claude_result() -> None:
         try:
@@ -270,9 +292,9 @@ elif provider in {"google", "openai", "claude", "all"}:
                     "./C3A31F84-2853-4D4A-9B63-9E5CB8136A15.png",
                 )
             else:
-                add_item(items, "Claude translation failed", error_body[:200], "./C3A31F84-2853-4D4A-9B63-9E5CB8136A15.png")
+                add_item(items, "Claude translation failed", redact_secrets(error_body[:200]), "./C3A31F84-2853-4D4A-9B63-9E5CB8136A15.png")
         except Exception as exc:
-            add_item(items, "Claude translation failed", str(exc), "./C3A31F84-2853-4D4A-9B63-9E5CB8136A15.png")
+            add_item(items, "Claude translation failed", redact_secrets(str(exc)), "./C3A31F84-2853-4D4A-9B63-9E5CB8136A15.png")
 
     if provider == "google":
         add_google_result()
