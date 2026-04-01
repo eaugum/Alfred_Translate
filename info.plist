@@ -169,7 +169,7 @@ python3 translate.py "openai" "$1"</string>
 				<key>subtext</key>
 				<string></string>
 				<key>title</key>
-				<string>Translate with OpenAI (Direct)</string>
+				<string>Translate with OpenAI</string>
 				<key>type</key>
 				<integer>5</integer>
 				<key>withspace</key>
@@ -221,7 +221,7 @@ python3 translate.py "claude" "$1"</string>
 				<key>subtext</key>
 				<string></string>
 				<key>title</key>
-				<string>Translate with Claude (Direct)</string>
+				<string>Translate with Claude</string>
 				<key>type</key>
 				<integer>5</integer>
 				<key>withspace</key>
@@ -273,7 +273,7 @@ python3 translate.py "google" "$1"</string>
 				<key>subtext</key>
 				<string></string>
 				<key>title</key>
-				<string>Translate with Google (Direct)</string>
+				<string>Translate with Google</string>
 				<key>type</key>
 				<integer>5</integer>
 				<key>withspace</key>
@@ -458,7 +458,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>trans</string>
+				<string>transall</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -469,7 +469,7 @@ And restart Alfred.
 			<key>description</key>
 			<string>Keyword for all-model translation mode.</string>
 			<key>label</key>
-			<string>Translate Keyword (All models)</string>
+			<string>Translate</string>
 			<key>type</key>
 			<string>textfield</string>
 			<key>variable</key>
@@ -479,7 +479,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>trans2</string>
+				<string>trans</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -500,7 +500,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>zh</string>
+				<string>en</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -521,7 +521,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>en</string>
+				<string>no</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -530,7 +530,7 @@ And restart Alfred.
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Other side of your translation pair (for example: nb). Input language is auto-detected.</string>
+			<string>Other side of your translation pair (for example: no). Input language is auto-detected.</string>
 			<key>label</key>
 			<string>Language B code</string>
 			<key>type</key>
@@ -542,7 +542,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>zh-cn</string>
+				<string>en</string>
 				<key>pairs</key>
 				<array>
 					<array>
@@ -988,7 +988,7 @@ And restart Alfred.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>en</string>
+				<string>no</string>
 				<key>pairs</key>
 				<array>
 					<array>
@@ -1438,7 +1438,7 @@ And restart Alfred.
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.4.1</string>
+	<string>1.4.2</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

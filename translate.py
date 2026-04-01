@@ -223,7 +223,7 @@ if provider in {"openai", "claude"}:
         sys.exit(0)
 
 target_language = os.getenv("target_language", "en")
-base_language = os.getenv("base_language", "nb")
+base_language = os.getenv("base_language", "no")
 active_language = choose_target_language(input_text, target_language, base_language)
 
 provider_enabled = {

@@ -33,7 +33,7 @@ In workflow settings:
 - `keyword`: main keyword for all-model mode
 - `keyword_base`: keyword group used by direct mode entries
 - `target_language`: language A (for example `en`)
-- `base_language`: language B (for example `nb`)
+- `base_language`: language B (for example `no`)
 
 The workflow detects input language and translates to the opposite language in the pair.
 
